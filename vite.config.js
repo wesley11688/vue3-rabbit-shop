@@ -31,7 +31,11 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         // 2. 自動導入客製化樣式檔，覆蓋預設樣式
-        additionalData: `@use "@/styles/element/index.scss" as *;`,
+        // 3. 自動導入 scss 變數
+        additionalData: `
+          @use "@/styles/element/index.scss" as *;
+          @use "@/styles/var.scss" as *;
+        `,
       },
     },
   },
