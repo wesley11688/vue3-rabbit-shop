@@ -20,7 +20,8 @@ onMounted(() => {
     <ul class="goods-list">
       <li v-for="item in hotList" :key="item.id">
         <RouterLink to="/">
-          <img :src="item.picture" alt="" />
+          <!-- 懶載入：不寫 :src，由 v-img-lazy 進入可視範圍時再設定 -->
+          <img v-img-lazy="item.picture" alt="" />
           <p class="name">{{ item.title }}</p>
           <p class="desc">{{ item.alt }}</p>
         </RouterLink>
