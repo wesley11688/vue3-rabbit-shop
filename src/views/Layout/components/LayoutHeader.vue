@@ -1,5 +1,9 @@
 <!-- 頭部：依課程靜態結構憑記憶整理，拿到老師原檔後以原檔為準 -->
-<script setup></script>
+<script setup>
+import { useCategoryStore } from '@/stores/category'
+
+const categoryStore = useCategoryStore()
+</script>
 
 <template>
   <header class="app-header">
@@ -11,9 +15,9 @@
         <li class="home">
           <RouterLink to="/">首頁</RouterLink>
         </li>
-        <li><RouterLink to="/">居家</RouterLink></li>
-        <li><RouterLink to="/">美食</RouterLink></li>
-        <li><RouterLink to="/">服飾</RouterLink></li>
+        <li v-for="item in categoryStore.categoryList" :key="item.id" class="home">
+          <RouterLink to="/">{{ item.name }}</RouterLink>
+        </li>
       </ul>
       <div class="search">
         <i class="iconfont icon-search"></i>

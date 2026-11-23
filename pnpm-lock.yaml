@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@vueuse/core':
+        specifier: ^15.0.0
+        version: 15.0.0(vue@3.5.46)
       axios:
         specifier: ^1.21.1
         version: 1.21.1(debug@4.4.3)
