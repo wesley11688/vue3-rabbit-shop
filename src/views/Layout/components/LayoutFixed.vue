@@ -16,10 +16,11 @@ const { y } = useScroll(window)
       <!-- 導覽區域 -->
       <ul class="app-header-nav">
         <li class="home">
-          <RouterLink to="/">首頁</RouterLink>
+          <!-- 首頁用 exact：只有網址剛好是 / 才高亮，不然在分類頁也會亮 -->
+          <RouterLink exact-active-class="active" to="/">首頁</RouterLink>
         </li>
         <li v-for="item in categoryStore.categoryList" :key="item.id" class="home">
-          <RouterLink to="/">{{ item.name }}</RouterLink>
+          <RouterLink active-class="active" :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
         </li>
       </ul>
 

@@ -16,6 +16,8 @@ onMounted(() => categoryStore.getCategory())
   <LayoutNav />
   <LayoutHeader />
   <!-- 二級路由出口 -->
-  <router-view />
+  <!-- 添加 key 破壞復用機制，強制銷毀重建（改用 onBeforeRouteUpdate，先註解） -->
+  <!-- <router-view :key="$route.fullPath" /> -->
+  <router-view></router-view>
   <LayoutFooter />
 </template>
