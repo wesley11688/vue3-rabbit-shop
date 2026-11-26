@@ -1,15 +1,34 @@
 <!-- 商品詳情頁：依課程畫面整理，畫面以外的模板和樣式憑記憶寫，拿到老師原檔後以原檔為準 -->
-<script setup></script>
+<script setup>
+import {getDetail} from '@/apis/detail'
+import { onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import DetailHot from './components/DetailHot.vue'
+
+const good = ref({})
+
+const route = useRoute()
+
+const getGoods = async () => {
+  const res = await getDetail(route.params.id)
+  good.value = res.result
+  }
+
+onMounted(() => {
+  getGoods()
+})
+</script>
 
 <template>
   <div class="xtx-goods-page">
-    <div class="container">
+    <!-- 資料回來（good.details 有值）才渲染，避免讀到 undefined 報錯 -->
+    <div class="container" v-if="good.details">
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首頁</el-breadcrumb-item>
-          <!-- 先寫死，下一步接介面後改成商品的分類 -->
-          <el-breadcrumb-item :to="{ path: '/' }">母嬰</el-breadcrumb-item>
-          <el-breadcrumb-item :to="{ path: '/' }">跑步鞋</el-breadcrumb-item>
+          <!-- categories[1] 是一級分類，[0] 是二級分類 -->
+          <el-breadcrumb-item :to="{ path: `/category/${good.categories[1].id}` }">{{ good.categories[1].name  }}</el-breadcrumb-item>
+          <el-breadcrumb-item :to="{ path: `/category/sub/${good.categories[0].id}`}">{{ good.categories[0].name  }}</el-breadcrumb-item>
           <el-breadcrumb-item>抓絨保暖，毛毛蟲兒童運動鞋</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
@@ -24,33 +43,34 @@
               <ul class="goods-sales">
                 <li>
                   <p>銷量人氣</p>
-                  <p>100+</p>
+                  <p>{{ good.salesCount }}</p>
                   <p><i class="iconfont icon-task-filling"></i>銷量人氣</p>
                 </li>
                 <li>
                   <p>商品評價</p>
-                  <p>200+</p>
+                  <p>{{ good.commentCount  }}</p>
                   <p><i class="iconfont icon-comment-filling"></i>查看評價</p>
                 </li>
                 <li>
                   <p>收藏人氣</p>
-                  <p>300+</p>
+                  <p>{{ good.collectCount }}</p>
                   <p><i class="iconfont icon-favorite-filling"></i>收藏商品</p>
                 </li>
                 <li>
                   <p>品牌資訊</p>
-                  <p>400+</p>
+                  <p>{{ good.brandName }}</p>
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主頁</p>
                 </li>
               </ul>
             </div>
             <div class="spec">
               <!-- 商品資訊區 -->
-              <p class="g-name">抓絨保暖，毛毛蟲兒童運動鞋</p>
-              <p class="g-desc">好穿</p>
+              <p class="g-name"> {{ good.name }}</p>
+              <p class="g-desc">{{ good.desc }}</p>
               <p class="g-price">
-                <span>200</span>
-                <span>100</span>
+                <!-- 第一個是現價（紅色大字），第二個是原價（劃線） -->
+                <span>{{ good.price }}</span>
+                <span>{{ good.oldPrice }}</span>
               </p>
               <div class="g-service">
                 <dl>
@@ -87,17 +107,22 @@
                 <div class="goods-detail">
                   <!-- 屬性 -->
                   <ul class="attrs">
-                    <li v-for="item in 3" :key="item">
-                      <span class="dt">白色</span>
-                      <span class="dd">純棉</span>
+                    <li v-for="item in good.details.properties" :key="item.value">
+                      <span class="dt">{{ item.name }}</span>
+                      <span class="dd">{{ item.value }}</span>
                     </li>
                   </ul>
-                  <!-- 圖片 -->
+                  <!-- 圖片：v-for 要加 key，不然 ESLint 會報錯 -->
+                  <img v-for="img in good.details.pictures" :key="img" :src="img" alt="" />
                 </div>
               </div>
             </div>
             <!-- 24 小時熱榜 + 專題推薦 -->
-            <div class="goods-aside"></div>
+            <div class="goods-aside">
+              <DetailHot />
+              <!-- 週熱榜 + 專題推薦 -->
+              <DetailHot />
+            </div>
           </div>
         </div>
       </div>
