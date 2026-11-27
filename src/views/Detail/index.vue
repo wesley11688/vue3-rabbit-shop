@@ -17,6 +17,11 @@ const getGoods = async () => {
 onMounted(() => {
   getGoods()
 })
+
+// sku 規格選擇改變時觸發（每種規格都選好才有完整資料，否則是空物件）
+const skuChange = (sku) => {
+  console.log(sku)
+}
 </script>
 
 <template>
@@ -38,6 +43,8 @@ onMounted(() => {
           <div class="goods-info">
             <div class="media">
               <!-- 圖片預覽區 -->
+              <!-- XtxImageView、XtxSku 已在 main.js 全域註冊，不用 import -->
+              <XtxImageView :image-list="good.mainPictures" />
 
               <!-- 統計數量 -->
               <ul class="goods-sales">
@@ -58,7 +65,8 @@ onMounted(() => {
                 </li>
                 <li>
                   <p>品牌資訊</p>
-                  <p>{{ good.brandName }}</p>
+                  <!-- 有些商品 brand 是 null，用 ?. 避免報錯 -->
+                  <p>{{ good.brand?.name }}</p>
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主頁</p>
                 </li>
               </ul>
@@ -88,6 +96,7 @@ onMounted(() => {
                 </dl>
               </div>
               <!-- sku 元件 -->
+              <XtxSku :goods="good" @change="skuChange" />
 
               <!-- 數量控制項 -->
 
@@ -119,9 +128,9 @@ onMounted(() => {
             </div>
             <!-- 24 小時熱榜 + 專題推薦 -->
             <div class="goods-aside">
-              <DetailHot />
+              <DetailHot :hot-type="1" />
               <!-- 週熱榜 + 專題推薦 -->
-              <DetailHot />
+              <DetailHot :hot-type="2"  />
             </div>
           </div>
         </div>

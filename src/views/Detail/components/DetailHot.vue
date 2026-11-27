@@ -4,6 +4,13 @@ import { fetchHotGoodsAPI } from '@/apis/detail'
 import { ref , onMounted  } from 'vue'
 import { useRoute } from 'vue-router'
 
+// hotType：1 是 24 小時熱榜，2 是週熱榜（父元件寫 :hot-type="1"，會自動對應到 hotType）
+const props = defineProps({
+  hotType: {
+    type: Number,
+  }
+})
+
 const route = useRoute()
 
 // 依 id 取得熱榜商品
@@ -12,7 +19,7 @@ const hotList = ref([])
 const getHotList = async () =>{
   const res = await fetchHotGoodsAPI({
     id: route.params.id,
-    type: 1,
+    type: props.hotType,
   })
   hotList.value = res.result
 }
@@ -24,8 +31,10 @@ onMounted(() => {
 
 <template>
   <div class="goods-hot">
-    <h3>週日榜單</h3>
-    <!-- 商品區塊：先用 3 筆假資料，下一步接介面 -->
+    <!-- 依 hotType 顯示不同標題，v-if 和 v-else 要相鄰 -->
+    <h3 v-if="hotType === 1">24 小時熱榜</h3>
+    <h3 v-else>週熱榜</h3>
+    <!-- 商品區塊 -->
     <RouterLink to="/" class="goods-item" v-for="item in hotList" :key="item.id">
       <img :src="item.picture" alt="" />
       <p class="name ellipsis">{{ item.name }}</p>
