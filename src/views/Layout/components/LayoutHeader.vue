@@ -1,6 +1,7 @@
 <!-- 頭部：依課程靜態結構憑記憶整理，拿到老師原檔後以原檔為準 -->
 <script setup>
 import { useCategoryStore } from '@/stores/category'
+import HeaderCart from './HeaderCart.vue'
 
 const categoryStore = useCategoryStore()
 </script>
@@ -26,6 +27,7 @@ const categoryStore = useCategoryStore()
         <input type="text" placeholder="搜一搜" />
       </div>
       <!-- 頭部購物車 -->
+      <HeaderCart />
     </div>
   </header>
 </template>
