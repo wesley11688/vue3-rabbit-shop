@@ -1,17 +1,29 @@
 <!-- 頂部通欄：依課程靜態結構憑記憶整理，拿到老師原檔後以原檔為準 -->
-<script setup></script>
+<script setup>
+import { useUserStore } from '@/stores/user'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const userStore = useUserStore()
+
+const confirm = () =>{
+  console.log('用戶要退出了')
+  userStore.userinfo = {}
+  router.push('/login')
+}
+</script>
 
 <template>
   <nav class="app-topnav">
     <div class="container">
       <ul>
-        <!-- 登入狀態先寫死 true，之後課程改成依使用者資料判斷 -->
-        <template v-if="true">
+        <!-- 有 token 代表已登入 -->
+        <template v-if="userStore.userinfo.token">
           <li>
             <a href="javascript:;"><i class="iconfont icon-user"></i>周杰倫</a>
           </li>
           <li>
-            <el-popconfirm title="確認退出嗎?" confirm-button-text="確認" cancel-button-text="取消">
+            <el-popconfirm @confirm="confirm" title="確認退出嗎?" confirm-button-text="確認" cancel-button-text="取消">
               <template #reference>
                 <a href="javascript:;">退出登錄</a>
               </template>
@@ -21,7 +33,7 @@
           <li><a href="javascript:;">會員中心</a></li>
         </template>
         <template v-else>
-          <li><a href="javascript:;">請先登錄</a></li>
+          <li><a @click="$router.push('/login')" href="javascript:;">請先登錄</a></li>
           <li><a href="javascript:;">幫助中心</a></li>
           <li><a href="javascript:;">關於我們</a></li>
         </template>
