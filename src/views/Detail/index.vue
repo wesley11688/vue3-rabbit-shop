@@ -4,6 +4,11 @@ import {getDetail} from '@/apis/detail'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import DetailHot from './components/DetailHot.vue'
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
+import { useCartStore } from '@/stores/cartstore'
+
+const cartStore = useCartStore()
 
 const good = ref({})
 
@@ -18,10 +23,37 @@ onMounted(() => {
   getGoods()
 })
 
+let skuobj = {}
 // sku 規格選擇改變時觸發（每種規格都選好才有完整資料，否則是空物件）
 const skuChange = (sku) => {
   console.log(sku)
+  skuobj = sku
 }
+
+// 購買數量（el-input-number 用 v-model 雙向綁定）
+const count = ref(1)
+const countChange = (value) => {
+  console.log(value)
+}
+
+const addcount = () =>{
+  if(skuobj.skuId){
+    // 規格已選好，呼叫 action 把商品加入購物車
+    cartStore.addCart({
+      id: good.value.id, // 商品 id
+      name: good.value.name, // 商品名稱
+      picture: good.value.mainPictures[0], // 圖片
+      price: good.value.price, // 最新價格
+      count: count.value, // 商品數量
+      skuId: skuobj.skuId, // skuId
+      attrsText: skuobj.specsText, // 商品規格文字
+      selected: true // 商品是否選中
+    })
+  }else{
+    ElMessage.error('請選擇規格')
+  }
+}
+
 </script>
 
 <template>
@@ -99,10 +131,11 @@ const skuChange = (sku) => {
               <XtxSku :goods="good" @change="skuChange" />
 
               <!-- 數量控制項 -->
+              <el-input-number v-model="count"  @change="countChange" />
 
               <!-- 按鈕元件 -->
               <div>
-                <el-button size="large" class="btn">加入購物車</el-button>
+                <el-button @click="addcount" size="large" class="btn">加入購物車</el-button>
               </div>
             </div>
           </div>
