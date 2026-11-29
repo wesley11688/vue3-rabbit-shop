@@ -8,7 +8,8 @@ const userStore = useUserStore()
 
 const confirm = () =>{
   console.log('用戶要退出了')
-  userStore.userinfo = {}
+  // 清空使用者資料和購物車
+  userStore.clearUserInfo()
   router.push('/login')
 }
 </script>
@@ -30,7 +31,7 @@ const confirm = () =>{
             </el-popconfirm>
           </li>
           <li><a href="javascript:;">我的訂單</a></li>
-          <li><a href="javascript:;">會員中心</a></li>
+          <li><a @click="$router.push('/member')" href="javascript:;">會員中心</a></li>
         </template>
         <template v-else>
           <li><a @click="$router.push('/login')" href="javascript:;">請先登錄</a></li>

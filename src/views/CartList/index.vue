@@ -39,7 +39,12 @@ const allCheck = (selected) => {
           <tbody>
             <tr v-for="i in cartStore.cartList" :key="i.skuId">
               <td>
-                <el-checkbox :model-value="i.selected" @change="(selected) => singchange(i, selected)" />
+                <!-- 後台回 isEffective: false 是失效商品，結帳會被排除，不讓它勾選（本地購物車沒有這個欄位，所以只判斷 === false） -->
+                <el-checkbox
+                  :model-value="i.selected"
+                  :disabled="i.isEffective === false"
+                  @change="(selected) => singchange(i, selected)"
+                />
               </td>
               <td>
                 <div class="goods">
@@ -48,17 +53,18 @@ const allCheck = (selected) => {
                     <p class="name ellipsis">
                       {{ i.name }}
                     </p>
+                    <p v-if="i.isEffective === false" class="invalid">已失效，無法結帳</p>
                   </div>
                 </div>
               </td>
               <td class="tc">
-                <p>&yen;{{ i.price }}</p>
+                <p>NT${{ i.price }}</p>
               </td>
               <td class="tc">
                 <el-input-number v-model="i.count" />
               </td>
               <td class="tc">
-                <p class="f16 red">&yen;{{ (i.price * i.count).toFixed(2) }}</p>
+                <p class="f16 red">NT${{ (i.price * i.count).toFixed(2) }}</p>
               </td>
               <td class="tc">
                 <p>
@@ -87,10 +93,10 @@ const allCheck = (selected) => {
       <div class="action">
         <div class="batch">
           共 {{ cartStore.allCount }} 件商品，已選擇 {{ cartStore.selectedCount }} 件，商品合計：
-          <span class="red">¥ {{ cartStore.selectedPrice.toFixed(2) }} </span>
+          <span class="red">NT$ {{ cartStore.selectedPrice.toFixed(2) }} </span>
         </div>
         <div class="total">
-          <el-button size="large" type="primary">下單結算</el-button>
+          <el-button size="large" type="primary" @click="$router.push('/checkout')">下單結算</el-button>
         </div>
       </div>
     </div>
@@ -178,6 +184,12 @@ const allCheck = (selected) => {
       .attr {
         font-size: 14px;
         color: #999;
+      }
+
+      // 失效商品的提示
+      .invalid {
+        font-size: 14px;
+        color: $priceColor;
       }
     }
   }

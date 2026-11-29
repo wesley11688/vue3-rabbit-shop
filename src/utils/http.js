@@ -8,7 +8,7 @@ import router from '@/router'
 
 const httpInstance = axios.create({
   baseURL: 'https://pcapi-xiaotuxian-front-devtest.itheima.net',
-  timeout: 5000,
+  timeout: 10000, // 測試後台有時超過 5 秒（訂單列表約 6 秒），改成等 10 秒
 })
 
 // 請求攔截器
@@ -34,7 +34,7 @@ httpInstance.interceptors.response.use(
     ElMessage.error(e.response?.data?.message || '網路異常，請稍後再試')
     // 401：token 過期或無效，清掉使用者資料並回登入頁（逾時沒有 response，也要加 ?.）
     if(e.response?.status === 401){
-      userStore.userinfo = {}
+      userStore.clearUserInfo()
       router.push('/login')
     }
     return Promise.reject(e)

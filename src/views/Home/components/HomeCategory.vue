@@ -20,7 +20,7 @@ const categoryStore = useCategoryStore()
                 <div class="info">
                   <p class="name ellipsis-2">{{ i.name  }}</p>
                   <p class="desc ellipsis">{{ i.desc  }}</p>
-                  <p class="price"><i>¥</i>{{ i.price }}</p>
+                  <p class="price"><i>NT$</i>{{ i.price }}</p>
                 </div>
               </RouterLink>
             </li>

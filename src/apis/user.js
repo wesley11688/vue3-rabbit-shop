@@ -8,3 +8,10 @@ export const loginAPI = ({ account, password }) => {
     password
   })
 }
+
+// 猜你喜歡：limit 是要幾筆，預設 4 筆
+export const getLikeListAPI = ({ limit = 4 }) => {
+  return httpInstance.get('/goods/relevant', {
+    params: { limit }
+  })
+}

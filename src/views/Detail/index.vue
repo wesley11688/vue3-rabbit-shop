@@ -242,7 +242,7 @@ const addcount = () =>{
 
     span {
       &::before {
-        content: "¥";
+        content: "NT$";
         font-size: 14px;
       }
 

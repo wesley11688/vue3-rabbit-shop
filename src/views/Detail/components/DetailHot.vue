@@ -39,7 +39,7 @@ onMounted(() => {
       <img :src="item.picture" alt="" />
       <p class="name ellipsis">{{ item.name }}</p>
       <p class="desc ellipsis">{{ item.desc }}</p>
-      <p class="price">&yen;{{ item.price  }}</p>
+      <p class="price">NT${{ item.price  }}</p>
     </RouterLink>
   </div>
 </template>

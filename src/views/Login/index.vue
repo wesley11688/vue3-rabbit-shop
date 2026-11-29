@@ -11,8 +11,9 @@ import { useUserStore } from '@/stores/user'
 
 const userStore = useUserStore()
 const form = ref({
-  account: '',
-  password:'',
+  // 測試帳號預填，上線前要改回空字串
+  account: 'xiaotuxian001',
+  password: '123456',
   agree: false
 })
 
