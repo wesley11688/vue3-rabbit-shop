@@ -19,11 +19,11 @@
         <dl>
           <dt>下載APP</dt>
           <dd class="qrcode">
-            <!-- 等 src/assets/images/qrcode.jpg 放進來再打開 -->
-            <!-- <img src="@/assets/images/qrcode.jpg" /> -->
+            <!-- Claude 產生的「APP 下載」示意圖，不是可以掃的 QR code -->
+            <img src="@/assets/images/qrcode.svg" alt="APP 下載" />
           </dd>
           <dd class="download">
-            <span>掃描 QR Code</span>
+            <span>下載手機 APP</span>
             <span>立即下載APP</span>
             <a href="javascript:;">下載頁面</a>
           </dd>

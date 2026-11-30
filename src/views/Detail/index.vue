@@ -26,15 +26,11 @@ onMounted(() => {
 let skuobj = {}
 // sku 規格選擇改變時觸發（每種規格都選好才有完整資料，否則是空物件）
 const skuChange = (sku) => {
-  console.log(sku)
   skuobj = sku
 }
 
 // 購買數量（el-input-number 用 v-model 雙向綁定）
 const count = ref(1)
-const countChange = (value) => {
-  console.log(value)
-}
 
 const addcount = () =>{
   if(skuobj.skuId){
@@ -131,7 +127,7 @@ const addcount = () =>{
               <XtxSku :goods="good" @change="skuChange" />
 
               <!-- 數量控制項 -->
-              <el-input-number v-model="count"  @change="countChange" />
+              <el-input-number v-model="count" />
 
               <!-- 按鈕元件 -->
               <div>

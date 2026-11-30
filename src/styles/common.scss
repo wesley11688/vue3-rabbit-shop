@@ -58,8 +58,7 @@ img {
   max-width: 100%;
   max-height: 100%;
   vertical-align: middle;
-  // 圖片載入前的預設底圖，等 src/assets/images/200.png 放進來再打開
-  // background: #ebebeb url('@/assets/images/200.png') no-repeat center / contain;
+  // 圖片載入前先顯示灰底（課程用 200.png 底圖，這裡只用顏色）
   background: #ebebeb;
 }
 

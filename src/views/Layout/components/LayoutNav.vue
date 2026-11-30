@@ -7,7 +7,6 @@ const router = useRouter()
 const userStore = useUserStore()
 
 const confirm = () =>{
-  console.log('用戶要退出了')
   // 清空使用者資料和購物車
   userStore.clearUserInfo()
   router.push('/login')
@@ -21,7 +20,7 @@ const confirm = () =>{
         <!-- 有 token 代表已登入 -->
         <template v-if="userStore.userinfo.token">
           <li>
-            <a href="javascript:;"><i class="iconfont icon-user"></i>周杰倫</a>
+            <a href="javascript:;"><i class="iconfont icon-user"></i>{{ userStore.userinfo.account }}</a>
           </li>
           <li>
             <el-popconfirm @confirm="confirm" title="確認退出嗎?" confirm-button-text="確認" cancel-button-text="取消">
@@ -30,7 +29,7 @@ const confirm = () =>{
               </template>
             </el-popconfirm>
           </li>
-          <li><a href="javascript:;">我的訂單</a></li>
+          <li><a @click="$router.push('/member/order')" href="javascript:;">我的訂單</a></li>
           <li><a @click="$router.push('/member')" href="javascript:;">會員中心</a></li>
         </template>
         <template v-else>

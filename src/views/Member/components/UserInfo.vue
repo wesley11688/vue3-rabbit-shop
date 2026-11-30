@@ -1,6 +1,5 @@
 <!-- 個人中心：課程的靜態模板，Claude 憑記憶寫，拿到老師原檔後以原檔為準 -->
 <script setup>
-// 下一步：從 userStore 取使用者資料、呼叫「猜你喜歡」介面
 import { useUserStore } from '@/stores/user'
 import { getLikeListAPI } from '@/apis/user'
 import { ref , onMounted } from 'vue'
@@ -12,7 +11,6 @@ const likeList = ref([])
 const getLikeList = async() =>{
  const res = await getLikeListAPI({limit:4})
  likeList.value = res.result
- console.log(likeList)
 }
 
 onMounted(() => {
@@ -25,10 +23,8 @@ onMounted(() => {
     <!-- 使用者資訊 -->
     <div class="user-meta">
       <div class="avatar">
-        <!-- 之後改成 userStore.userInfo?.avatar -->
         <img :src="userStore.userinfo?.avatar" alt="" />
       </div>
-      <!-- 之後改成 userStore.userInfo?.account -->
       <h4>{{ userStore.userinfo?.account }}</h4>
     </div>
     <div class="item">

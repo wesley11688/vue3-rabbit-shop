@@ -16,6 +16,7 @@ import MockPay from '@/views/Pay/MockPay.vue'
 import Member from '@/views/Member/index.vue'
 import UserInfo from '@/views/Member/components/UserInfo.vue'
 import UserOrder from '@/views/Member/components/UserOrder.vue'
+import NotFound from '@/views/NotFound/index.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -33,7 +34,7 @@ const router = createRouter({
         { path: 'pay', component: Pay }, // 支付頁，訂單 id 用 ?id= 帶過來
         { path: 'paycallback', component: PayBack }, // 支付結果頁，付完款跳回來，結果用 ?payResult=&orderId= 帶回
         { path: 'member', component: Member , children: [
-          { path: 'user', component: UserInfo }, // 個人中心
+          { path: '', component: UserInfo }, // 個人中心
           { path: 'order', component: UserOrder }, // 我的訂單
         ] }, // 會員中心
       ],
@@ -42,6 +43,8 @@ const router = createRouter({
     // 模擬付款頁（測試用，不是課程內容）：像真的付款平台一樣不套網站頭尾，所以放一級路由
     // :platform 是哪一家（linepay、ecpay、jkopay、visa），用 route.params.platform 取得
     { path: '/mockpay/:platform', component: MockPay },
+    // 404：上面都沒對到的網址，放最後
+    { path: '/:pathMatch(.*)*', component: NotFound },
   ],
   // 路由滾動行為訂製
   scrollBehavior(){

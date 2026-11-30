@@ -37,3 +37,7 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Claude Code 的專案筆記（只留在本機）
+CLAUDE.md
+.claude/

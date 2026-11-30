@@ -11,9 +11,8 @@ import { useUserStore } from '@/stores/user'
 
 const userStore = useUserStore()
 const form = ref({
-  // 測試帳號預填，上線前要改回空字串
-  account: 'xiaotuxian001',
-  password: '123456',
+  account: '',
+  password: '',
   agree: false
 })
 
@@ -53,7 +52,6 @@ const loading = ref(false)
 const login = () => {
   formRef.value.validate(async (valid) => {
     // valid：所有欄位都通過是 true，有任何一個沒過是 false
-    console.log(valid)
     if (valid) {
       loading.value = true
       try {
@@ -153,12 +151,9 @@ const login = () => {
       display: block;
       height: 132px;
       width: 100%;
-      // logo.png 還沒放進 src/assets/images，先註解掉，不然 Vite 會報錯；圖片放進來再打開這兩行
-      // text-indent: -9999px;
-      // background: url('@/assets/images/logo.png') no-repeat center 18px / contain;
-      line-height: 132px;
-      font-size: 32px;
-      color: $xtxColor;
+      // logo 是 Claude 產生的 SVG 示意圖；文字移出畫面
+      text-indent: -9999px;
+      background: url('@/assets/images/logo.svg') no-repeat center / contain;
     }
   }
 

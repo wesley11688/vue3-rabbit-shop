@@ -48,11 +48,9 @@ const categoryStore = useCategoryStore()
       display: block;
       height: 132px;
       width: 100%;
-      // logo 圖片：等 src/assets/images/logo.png 放進來，再打開下面兩行、刪掉 line-height 和 color
-      // text-indent: -9999px;
-      // background: url('@/assets/images/logo.png') no-repeat center 18px / contain;
-      line-height: 132px;
-      color: $xtxColor;
+      // logo 是 Claude 產生的 SVG 示意圖；文字移出畫面，留給螢幕閱讀器
+      text-indent: -9999px;
+      background: url('@/assets/images/logo.svg') no-repeat center / contain;
     }
   }
 

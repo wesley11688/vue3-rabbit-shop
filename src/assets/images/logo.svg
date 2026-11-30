@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="200" height="64">
+  <!-- 小兔鮮 logo（Claude 產生的示意圖，不是課程原檔） -->
+  <g fill="#27BA9B">
+    <!-- 兔子耳朵 -->
+    <ellipse cx="22" cy="16" rx="6" ry="15" transform="rotate(-12 22 16)"/>
+    <ellipse cx="38" cy="16" rx="6" ry="15" transform="rotate(12 38 16)"/>
+    <!-- 兔子頭 -->
+    <circle cx="30" cy="40" r="20"/>
+  </g>
+  <!-- 耳朵內側、眼睛、鼻子 -->
+  <ellipse cx="22" cy="17" rx="2.5" ry="9" fill="#fff" opacity=".55" transform="rotate(-12 22 17)"/>
+  <ellipse cx="38" cy="17" rx="2.5" ry="9" fill="#fff" opacity=".55" transform="rotate(12 38 17)"/>
+  <circle cx="23" cy="38" r="3" fill="#fff"/>
+  <circle cx="37" cy="38" r="3" fill="#fff"/>
+  <path d="M27 46 q3 3 6 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- 字 -->
+  <text x="60" y="47" font-family="PingFang TC, Microsoft JhengHei, sans-serif" font-size="30" font-weight="700" fill="#27BA9B" letter-spacing="2">小兔鮮</text>
+  <text x="62" y="60" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#999" letter-spacing="3">XIAOTUXIAN</text>
+</svg>

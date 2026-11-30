@@ -11,7 +11,6 @@ const { y } = useScroll(window)
 <template>
   <div class="app-header-sticky" :class="{ show: y > 78}">
     <div class="container">
-      <!-- logo 圖片還沒放進來，先用文字代替 -->
       <RouterLink class="logo" to="/">小兔鮮</RouterLink>
       <!-- 導覽區域 -->
       <ul class="app-header-nav">
@@ -62,11 +61,10 @@ const { y } = useScroll(window)
   .logo {
     width: 200px;
     height: 80px;
-    // logo 圖片：等 src/assets/images/logo.png 放進來，再打開下面兩行、刪掉 line-height 和 color
-    // background: url('@/assets/images/logo.png') no-repeat right 2px;
-    // background-size: 160px auto;
-    line-height: 80px;
-    color: $xtxColor;
+    // logo 是 Claude 產生的 SVG 示意圖；文字移出畫面
+    text-indent: -9999px;
+    background: url('@/assets/images/logo.svg') no-repeat left center;
+    background-size: 160px auto;
   }
 
   .right {

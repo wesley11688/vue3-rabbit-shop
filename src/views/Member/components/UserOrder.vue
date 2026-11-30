@@ -21,10 +21,41 @@ const params = ref({
   page: 1,       // 第幾頁
   pageSize: 2    // 每頁幾筆
 })
+
+const total = ref(0)
+const loading = ref(false) // 載入中，介面約 6 秒才回應
 const getOrderList = async() =>{
-  const res = await getUserOrder(params.value)
-  orderList.value = res.result.items // result 是 { counts, page, items }，訂單陣列在 items
-  console.log('order:',orderList.value)
+  loading.value = true
+  try {
+    const res = await getUserOrder(params.value)
+    orderList.value = res.result.items // result 是 { counts, page, items }，訂單陣列在 items
+    total.value = res.result.counts // counts 是訂單總筆數
+  } finally {
+    loading.value = false
+  }
+}
+
+const tabChange = (type) =>{
+  params.value.orderState = type
+  getOrderList()
+}
+
+const pageChange = (page) =>{
+  params.value.page = page
+  getOrderList()
+}
+
+// 訂單狀態數字轉成中文（影片函式名拼成 fomartPayState）
+const formatPayState = (payState) => {
+  const stateMap = {
+    1: '待付款',
+    2: '待出貨',
+    3: '待收貨',
+    4: '待評價',
+    5: '已完成',
+    6: '已取消'
+  }
+  return stateMap[payState]
 }
 
 onMounted(() => {
@@ -34,12 +65,14 @@ onMounted(() => {
 
 <template>
   <div class="order-container">
-    <el-tabs>
+    <!-- tab-change 是 el-tabs 的事件；pane 沒設 name 時會傳索引 0~6，剛好對應 orderState -->
+    <el-tabs @tab-change="tabChange">
       <!-- tab 切換 -->
       <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" />
 
-      <div class="main-container">
-        <div class="holder-container" v-if="orderList.length === 0">
+      <div class="main-container" v-loading="loading">
+        <!-- 載入中不顯示空狀態，避免先閃出「目前沒有訂單」 -->
+        <div class="holder-container" v-if="!loading && orderList.length === 0">
           <el-empty description="目前沒有訂單" />
         </div>
         <div v-else>
@@ -73,7 +106,7 @@ onMounted(() => {
                 </ul>
               </div>
               <div class="column state">
-                <p>{{ order.orderState }}</p>
+                <p>{{ formatPayState(order.orderState) }}</p>
                 <p v-if="order.orderState === 3">
                   <a href="javascript:;" class="green">查看物流</a>
                 </p>
@@ -111,7 +144,7 @@ onMounted(() => {
           </div>
           <!-- 分頁 -->
           <div class="pagination-container">
-            <el-pagination background layout="prev, pager, next" />
+            <el-pagination @current-change="pageChange" :total="total" :page-size="params.pageSize" background layout="prev, pager, next" />
           </div>
         </div>
       </div>
