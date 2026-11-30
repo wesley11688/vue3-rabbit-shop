@@ -9,6 +9,8 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages 網址在 /vue3-rabbit-shop/ 底下，打包時才加；本機開發仍是 /
+  base: process.env.NODE_ENV === 'production' ? '/vue3-rabbit-shop/' : '/',
   plugins: [
     vue(),
     vueDevTools(),
